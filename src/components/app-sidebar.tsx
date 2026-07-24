@@ -1,0 +1,130 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
+
+const NAV_ITEMS: { href: string; label: string; icon: ReactNode }[] = [
+  {
+    href: "/",
+    label: "Resumen",
+    icon: (
+      <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <rect x="2" y="2" width="7" height="7" />
+        <rect x="11" y="2" width="7" height="7" />
+        <rect x="2" y="11" width="7" height="7" />
+        <rect x="11" y="11" width="7" height="7" />
+      </svg>
+    ),
+  },
+  {
+    href: "/contactos",
+    label: "Contactos",
+    icon: (
+      <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <circle cx="7" cy="6" r="3" />
+        <path d="M1 18c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" />
+        <circle cx="15" cy="7" r="2.4" />
+        <path d="M13.3 12.7c2.6.3 4.7 2.2 4.7 5.3" />
+      </svg>
+    ),
+  },
+  {
+    href: "/pipeline",
+    label: "Pipeline",
+    icon: (
+      <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <rect x="2" y="2" width="4.5" height="16" />
+        <rect x="7.75" y="2" width="4.5" height="11" />
+        <rect x="13.5" y="2" width="4.5" height="7" />
+      </svg>
+    ),
+  },
+  {
+    href: "/agenda",
+    label: "Agenda",
+    icon: (
+      <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <rect x="2" y="3.5" width="16" height="14.5" rx="0" />
+        <line x1="2" y1="7.5" x2="18" y2="7.5" />
+        <line x1="6" y1="1.5" x2="6" y2="5" />
+        <line x1="14" y1="1.5" x2="14" y2="5" />
+      </svg>
+    ),
+  },
+];
+
+export function AppSidebar() {
+  const pathname = usePathname();
+
+  return (
+    <div
+      className="hidden md:flex flex-none flex-col box-border"
+      style={{
+        width: 240,
+        borderRight: "2px solid var(--color-divider)",
+        padding: "var(--space-4)",
+        gap: "var(--space-8)",
+      }}
+    >
+      <div>
+        <div style={{ fontFamily: "var(--font-heading)", fontWeight: 800, fontSize: 22, letterSpacing: "-0.02em" }}>
+          AgendaFácil
+        </div>
+        <div style={{ fontSize: 11, color: "var(--color-text)", opacity: 0.55, marginTop: 2 }}>
+          CRM &amp; Agenda
+        </div>
+      </div>
+      <nav className="flex flex-col" style={{ gap: "var(--space-1)" }}>
+        {NAV_ITEMS.map((item) => {
+          const active = pathname === item.href;
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="flex items-center"
+              style={{
+                gap: 10,
+                border: "none",
+                cursor: "pointer",
+                font: "600 13.5px var(--font-heading)",
+                padding: "9px 10px",
+                textAlign: "left",
+                justifyContent: "flex-start",
+                background: active ? "var(--color-accent)" : "transparent",
+                color: active ? "var(--color-bg)" : "var(--color-text)",
+                textDecoration: "none",
+              }}
+            >
+              {item.icon}
+              {item.label}
+            </Link>
+          );
+        })}
+      </nav>
+      <div
+        className="flex items-center mt-auto"
+        style={{ gap: "var(--space-2)", paddingTop: "var(--space-4)", borderTop: "2px solid var(--color-divider)" }}
+      >
+        <div
+          className="flex items-center justify-center flex-none"
+          style={{
+            width: 32,
+            height: 32,
+            background: "var(--color-accent)",
+            color: "var(--color-bg)",
+            fontFamily: "var(--font-heading)",
+            fontWeight: 800,
+            fontSize: 13,
+          }}
+        >
+          TU
+        </div>
+        <div style={{ fontSize: 12.5, lineHeight: 1.3 }}>
+          <div style={{ fontWeight: 600 }}>Tú</div>
+          <div style={{ opacity: 0.55 }}>Mi negocio</div>
+        </div>
+      </div>
+    </div>
+  );
+}
