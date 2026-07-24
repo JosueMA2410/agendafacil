@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { useCrm } from "@/lib/store";
 import { STAGES, STAGE_META, type Stage } from "@/lib/types";
-import { humanDate } from "@/lib/date-utils";
+import { humanDate, pad2, toDateStr } from "@/lib/date-utils";
+import { getNextAppointmentForClient } from "@/lib/derive";
 
 const STAGE_FILTERS: { key: Stage | "all"; label: string }[] = [
   { key: "all", label: "Todos" },
@@ -11,14 +12,20 @@ const STAGE_FILTERS: { key: Stage | "all"; label: string }[] = [
 ];
 
 export default function ContactosPage() {
-  const { contacts, newContact, openContact } = useCrm();
+  const { contacts, events, loading, newContact, openContact } = useCrm();
   const [search, setSearch] = useState("");
   const [filterStage, setFilterStage] = useState<Stage | "all">("all");
+
+  const now = new Date();
+  const todayStr = toDateStr(now);
+  const nowTime = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
 
   const q = search.trim().toLowerCase();
   const filtered = contacts
     .filter((c) => filterStage === "all" || c.etapa === filterStage)
     .filter((c) => !q || c.nombre.toLowerCase().includes(q) || c.email.toLowerCase().includes(q) || c.telefono.includes(q));
+
+  if (loading) return <div style={{ opacity: 0.55, fontSize: 13 }}>Cargando…</div>;
 
   return (
     <div>
@@ -71,15 +78,18 @@ export default function ContactosPage() {
           </tr>
         </thead>
         <tbody>
-          {filtered.map((c) => (
-            <tr key={c.id} className="cursor-pointer" onClick={() => openContact(c.id)}>
-              <td style={{ fontWeight: 600 }}>{c.nombre}</td>
-              <td>{c.telefono}</td>
-              <td>{c.email}</td>
-              <td>{c.proximaCitaDate ? `${humanDate(c.proximaCitaDate)}, ${c.proximaCitaTime}` : "—"}</td>
-              <td><span className={`tag ${STAGE_META[c.etapa].tagClass}`}>{STAGE_META[c.etapa].label}</span></td>
-            </tr>
-          ))}
+          {filtered.map((c) => {
+            const next = getNextAppointmentForClient(c.id, events, todayStr, nowTime);
+            return (
+              <tr key={c.id} className="cursor-pointer" onClick={() => openContact(c.id)}>
+                <td style={{ fontWeight: 600 }}>{c.nombre}</td>
+                <td>{c.telefono}</td>
+                <td>{c.email}</td>
+                <td>{next ? `${humanDate(next.date)}, ${next.time}` : "—"}</td>
+                <td><span className={`tag ${STAGE_META[c.etapa].tagClass}`}>{STAGE_META[c.etapa].label}</span></td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
       {filtered.length === 0 && (

@@ -3,17 +3,42 @@
 import { useCrm } from "@/lib/store";
 
 export function EventDialog() {
-  const { dialogMode, dialogDraft, contacts, closeDialog, updateDialogField, saveDialog, deleteDialogEvent } = useCrm();
+  const { dialogMode, dialogDraft, contacts, services, closeDialog, updateDialogField, saveDialog, deleteDialogEvent } = useCrm();
   if (!dialogMode || !dialogDraft) return null;
+
+  const canSave = dialogDraft.contactId !== "";
 
   return (
     <div className="dialog-backdrop" onClick={closeDialog}>
       <div className="dialog" onClick={(e) => e.stopPropagation()} style={{ animation: "dialogIn 0.15s ease-out" }}>
-        <div className="dialog-title">{dialogMode === "edit" ? "Editar evento" : "Nuevo evento"}</div>
+        <div className="dialog-title">{dialogMode === "edit" ? "Editar cita" : "Nueva cita"}</div>
 
         <div className="field">
-          <label>Título</label>
-          <input className="input" value={dialogDraft.title} onChange={(e) => updateDialogField("title", e.target.value)} />
+          <label>Cliente</label>
+          <select
+            className="input"
+            value={dialogDraft.contactId}
+            onChange={(e) => updateDialogField("contactId", e.target.value)}
+          >
+            <option value="">Selecciona un cliente</option>
+            {contacts.map((c) => (
+              <option key={c.id} value={c.id}>{c.nombre}</option>
+            ))}
+          </select>
+        </div>
+
+        <div className="field">
+          <label>Servicio</label>
+          <select
+            className="input"
+            value={dialogDraft.serviceId}
+            onChange={(e) => updateDialogField("serviceId", e.target.value)}
+          >
+            <option value="">Sin servicio (60 min por defecto)</option>
+            {services.filter((s) => s.activo).map((s) => (
+              <option key={s.id} value={s.id}>{s.nombre} ({s.duracionMinutos} min)</option>
+            ))}
+          </select>
         </div>
 
         <div className="flex" style={{ gap: "var(--space-3)" }}>
@@ -28,20 +53,6 @@ export function EventDialog() {
         </div>
 
         <div className="field">
-          <label>Contacto</label>
-          <select
-            className="input"
-            value={dialogDraft.contactId}
-            onChange={(e) => updateDialogField("contactId", e.target.value === "" ? "" : Number(e.target.value))}
-          >
-            <option value="">Sin contacto</option>
-            {contacts.map((c) => (
-              <option key={c.id} value={c.id}>{c.nombre}</option>
-            ))}
-          </select>
-        </div>
-
-        <div className="field">
           <label>Notas</label>
           <textarea className="input" rows={3} value={dialogDraft.notes} onChange={(e) => updateDialogField("notes", e.target.value)} />
         </div>
@@ -51,7 +62,7 @@ export function EventDialog() {
             <button className="btn btn-ghost" onClick={deleteDialogEvent} style={{ marginRight: "auto" }}>Eliminar</button>
           )}
           <button className="btn btn-secondary" onClick={closeDialog}>Cancelar</button>
-          <button className="btn btn-primary" onClick={saveDialog}>Guardar</button>
+          <button className="btn btn-primary" onClick={saveDialog} disabled={!canSave}>Guardar</button>
         </div>
       </div>
     </div>

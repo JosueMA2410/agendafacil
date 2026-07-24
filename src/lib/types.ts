@@ -1,24 +1,34 @@
 export type Stage = "nuevo" | "contactado" | "propuesta" | "cliente";
 
 export interface Contact {
-  id: number;
+  id: string;
   nombre: string;
   fechaNacimiento: string;
   telefono: string;
   email: string;
   notas: string;
   etapa: Stage;
-  proximaCitaDate: string;
-  proximaCitaTime: string;
 }
 
+export interface Service {
+  id: string;
+  nombre: string;
+  duracionMinutos: number;
+  precio: number | null;
+  activo: boolean;
+}
+
+export type AppointmentStatus = "scheduled" | "completed" | "cancelled" | "no_show";
+
 export interface EventItem {
-  id: number;
+  id: string;
   date: string;
   time: string;
-  title: string;
-  contactId: number | null;
+  endsAt: string;
+  contactId: string;
+  serviceId: string | null;
   notes: string;
+  status: AppointmentStatus;
 }
 
 export const STAGE_META: Record<Stage, { label: string; tagClass: string }> = {

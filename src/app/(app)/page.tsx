@@ -6,7 +6,7 @@ import { pad2, toDateStr } from "@/lib/date-utils";
 import { getUpcomingEvents } from "@/lib/derive";
 
 export default function DashboardPage() {
-  const { contacts, events, newContact, openEditEvent } = useCrm();
+  const { contacts, services, events, loading, newContact, openEditEvent } = useCrm();
 
   const now = new Date();
   const hour = now.getHours();
@@ -15,7 +15,7 @@ export default function DashboardPage() {
   const todayStr = toDateStr(now);
   const nowTime = `${pad2(hour)}:${pad2(now.getMinutes())}`;
 
-  const upcoming = getUpcomingEvents(events, contacts, todayStr, nowTime).slice(0, 5);
+  const upcoming = getUpcomingEvents(events, contacts, services, todayStr, nowTime).slice(0, 5);
 
   const realMonday = new Date(now);
   realMonday.setDate(now.getDate() - ((now.getDay() + 6) % 7));
@@ -33,6 +33,8 @@ export default function DashboardPage() {
     const count = contacts.filter((c) => c.etapa === key).length;
     return { key, label: STAGE_META[key].label, count, pct: totalContacts ? Math.round((count / totalContacts) * 100) : 0 };
   });
+
+  if (loading) return <div style={{ opacity: 0.55, fontSize: 13 }}>Cargando…</div>;
 
   return (
     <div>

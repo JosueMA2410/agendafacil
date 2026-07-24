@@ -6,7 +6,7 @@ import { WD_SHORT, addDays, humanDate, mondayOf, pad2, toDateStr } from "@/lib/d
 import { augmentEvent, getUpcomingEvents } from "@/lib/derive";
 
 export default function AgendaPage() {
-  const { contacts, events, openNewEvent, openEditEvent } = useCrm();
+  const { contacts, services, events, loading, openNewEvent, openEditEvent } = useCrm();
   const [weekOffset, setWeekOffset] = useState(0);
 
   const now = new Date();
@@ -22,11 +22,13 @@ export default function AgendaPage() {
     const dayEvents = events
       .filter((ev) => ev.date === dateStr)
       .sort((a, b) => a.time.localeCompare(b.time))
-      .map((ev) => augmentEvent(ev, contacts));
+      .map((ev) => augmentEvent(ev, contacts, services));
     return { dateStr, short: WD_SHORT[i], dayNum: date.getDate(), isToday, events: dayEvents };
   });
   const weekRangeLabel = `${humanDate(toDateStr(monday))} – ${humanDate(toDateStr(sunday))}`;
-  const upcoming = getUpcomingEvents(events, contacts, todayStr, nowTime).slice(0, 6);
+  const upcoming = getUpcomingEvents(events, contacts, services, todayStr, nowTime).slice(0, 6);
+
+  if (loading) return <div style={{ opacity: 0.55, fontSize: 13 }}>Cargando…</div>;
 
   return (
     <div>

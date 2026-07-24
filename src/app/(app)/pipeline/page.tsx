@@ -3,12 +3,19 @@
 import { useState } from "react";
 import { useCrm } from "@/lib/store";
 import { STAGES, STAGE_META, type Stage } from "@/lib/types";
-import { humanDate } from "@/lib/date-utils";
+import { humanDate, pad2, toDateStr } from "@/lib/date-utils";
+import { getNextAppointmentForClient } from "@/lib/derive";
 
 export default function PipelinePage() {
-  const { contacts, openContact, setContactStage } = useCrm();
-  const [draggingId, setDraggingId] = useState<number | null>(null);
+  const { contacts, events, loading, openContact, setContactStage } = useCrm();
+  const [draggingId, setDraggingId] = useState<string | null>(null);
   const [dragOverStage, setDragOverStage] = useState<Stage | null>(null);
+
+  const now = new Date();
+  const todayStr = toDateStr(now);
+  const nowTime = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+
+  if (loading) return <div style={{ opacity: 0.55, fontSize: 13 }}>Cargando…</div>;
 
   return (
     <div>
@@ -48,25 +55,28 @@ export default function PipelinePage() {
                 <span style={{ fontSize: 12, opacity: 0.55 }}>{items.length}</span>
               </div>
               <div className="flex flex-col" style={{ gap: "var(--space-3)", minHeight: 60 }}>
-                {items.map((c) => (
-                  <div
-                    key={c.id}
-                    className="card elev-sm"
-                    draggable
-                    onDragStart={(e) => {
-                      setDraggingId(c.id);
-                      e.dataTransfer.effectAllowed = "move";
-                    }}
-                    onClick={() => openContact(c.id)}
-                    style={{ cursor: "grab" }}
-                  >
-                    <div style={{ fontWeight: 600, fontSize: 14 }}>{c.nombre}</div>
-                    <div style={{ fontSize: 12, opacity: 0.6 }}>{c.telefono}</div>
-                    <div style={{ fontSize: 11.5, opacity: 0.55 }}>
-                      {c.proximaCitaDate ? `${humanDate(c.proximaCitaDate)}, ${c.proximaCitaTime}` : "—"}
+                {items.map((c) => {
+                  const next = getNextAppointmentForClient(c.id, events, todayStr, nowTime);
+                  return (
+                    <div
+                      key={c.id}
+                      className="card elev-sm"
+                      draggable
+                      onDragStart={(e) => {
+                        setDraggingId(c.id);
+                        e.dataTransfer.effectAllowed = "move";
+                      }}
+                      onClick={() => openContact(c.id)}
+                      style={{ cursor: "grab" }}
+                    >
+                      <div style={{ fontWeight: 600, fontSize: 14 }}>{c.nombre}</div>
+                      <div style={{ fontSize: 12, opacity: 0.6 }}>{c.telefono}</div>
+                      <div style={{ fontSize: 11.5, opacity: 0.55 }}>
+                        {next ? `${humanDate(next.date)}, ${next.time}` : "—"}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           );
