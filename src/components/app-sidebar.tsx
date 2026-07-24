@@ -54,7 +54,13 @@ const NAV_ITEMS: { href: string; label: string; icon: ReactNode }[] = [
   },
 ];
 
-export function AppSidebar() {
+export function AppSidebar({
+  userEmail,
+  logoutAction,
+}: {
+  userEmail: string;
+  logoutAction: () => Promise<void>;
+}) {
   const pathname = usePathname();
 
   return (
@@ -103,27 +109,34 @@ export function AppSidebar() {
         })}
       </nav>
       <div
-        className="flex items-center mt-auto"
-        style={{ gap: "var(--space-2)", paddingTop: "var(--space-4)", borderTop: "2px solid var(--color-divider)" }}
+        className="flex flex-col mt-auto"
+        style={{ gap: "var(--space-3)", paddingTop: "var(--space-4)", borderTop: "2px solid var(--color-divider)" }}
       >
-        <div
-          className="flex items-center justify-center flex-none"
-          style={{
-            width: 32,
-            height: 32,
-            background: "var(--color-accent)",
-            color: "var(--color-bg)",
-            fontFamily: "var(--font-heading)",
-            fontWeight: 800,
-            fontSize: 13,
-          }}
-        >
-          TU
+        <div className="flex items-center" style={{ gap: "var(--space-2)" }}>
+          <div
+            className="flex items-center justify-center flex-none"
+            style={{
+              width: 32,
+              height: 32,
+              background: "var(--color-accent)",
+              color: "var(--color-bg)",
+              fontFamily: "var(--font-heading)",
+              fontWeight: 800,
+              fontSize: 13,
+            }}
+          >
+            {userEmail.slice(0, 2).toUpperCase()}
+          </div>
+          <div style={{ fontSize: 12.5, lineHeight: 1.3, minWidth: 0 }}>
+            <div style={{ fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{userEmail}</div>
+            <div style={{ opacity: 0.55 }}>Mi negocio</div>
+          </div>
         </div>
-        <div style={{ fontSize: 12.5, lineHeight: 1.3 }}>
-          <div style={{ fontWeight: 600 }}>Tú</div>
-          <div style={{ opacity: 0.55 }}>Mi negocio</div>
-        </div>
+        <form action={logoutAction}>
+          <button className="btn btn-secondary btn-block" type="submit" style={{ fontSize: 12.5 }}>
+            Cerrar sesión
+          </button>
+        </form>
       </div>
     </div>
   );
