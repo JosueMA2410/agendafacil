@@ -43,11 +43,49 @@ function toEvent(row: AppointmentRow): EventItem {
   };
 }
 
+export interface Business {
+  id: string;
+  name: string;
+  timezone: string;
+  reminderHoursBefore: number;
+}
+
+function toBusiness(row: Database["public"]["Tables"]["businesses"]["Row"]): Business {
+  return {
+    id: row.id,
+    name: row.name,
+    timezone: row.timezone,
+    reminderHoursBefore: row.reminder_hours_before,
+  };
+}
+
 export async function fetchBusinessId(): Promise<string> {
   const supabase = createClient();
   const { data, error } = await supabase.from("businesses").select("id").limit(1).single();
   if (error || !data) throw new Error("No se encontró el negocio configurado.");
   return data.id;
+}
+
+export async function fetchBusiness(): Promise<Business> {
+  const supabase = createClient();
+  const { data, error } = await supabase.from("businesses").select("*").limit(1).single();
+  if (error || !data) throw new Error("No se encontró el negocio configurado.");
+  return toBusiness(data);
+}
+
+export async function updateBusiness(
+  id: string,
+  patch: { name?: string; timezone?: string; reminderHoursBefore?: number }
+): Promise<Business> {
+  const supabase = createClient();
+  const dbPatch: Database["public"]["Tables"]["businesses"]["Update"] = {};
+  if (patch.name !== undefined) dbPatch.name = patch.name;
+  if (patch.timezone !== undefined) dbPatch.timezone = patch.timezone;
+  if (patch.reminderHoursBefore !== undefined) dbPatch.reminder_hours_before = patch.reminderHoursBefore;
+
+  const { data, error } = await supabase.from("businesses").update(dbPatch).eq("id", id).select().single();
+  if (error) throw error;
+  return toBusiness(data);
 }
 
 export async function fetchClients(): Promise<Contact[]> {
