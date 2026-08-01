@@ -16,7 +16,7 @@ export function ContactDrawer() {
     <>
       <div
         className="fixed inset-0"
-        style={{ background: "color-mix(in srgb, var(--color-neutral-900) 40%, transparent)", zIndex: 20 }}
+        style={{ background: "color-mix(in srgb, #000000 55%, transparent)", zIndex: 20 }}
         onClick={closeDrawer}
       />
       <div
@@ -35,7 +35,7 @@ export function ContactDrawer() {
         >
           <div
             className="flex items-center justify-center flex-none"
-            style={{ width: 40, height: 40, background: "var(--color-accent)", color: "var(--color-bg)", fontFamily: "var(--font-heading)", fontWeight: 800 }}
+            style={{ width: 40, height: 40, borderRadius: 11, background: "var(--color-accent)", color: "var(--color-ink)", fontFamily: "var(--font-heading)", fontWeight: 800 }}
           >
             {initials(contact.nombre)}
           </div>

@@ -221,6 +221,12 @@ export async function updateAppointment(
   return toEvent(data);
 }
 
+export async function deleteService(id: string): Promise<void> {
+  const supabase = createClient();
+  const { error } = await supabase.from("services").delete().eq("id", id);
+  if (error) throw error;
+}
+
 export async function deleteAppointment(id: string): Promise<void> {
   const supabase = createClient();
   const { error } = await supabase.from("appointments").delete().eq("id", id);

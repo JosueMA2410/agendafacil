@@ -35,6 +35,9 @@ campos en español que usa la UI).
 ## Diseño visual
 
 Basado en el sistema "Modernist" importado de Claude Design (proyecto
-`84bf4d61-4435-4f83-913c-2192985b056a`, archivo `CRM.dc.html`). Tokens y clases portadas a CSS
-plano en `src/app/globals.css` (sin shadcn/ui — este proyecto usa clases custom `.btn`, `.card`,
-`.tag`, `.table`, `.dialog`, `.field`, `.input`, `.seg` en vez de componentes de shadcn).
+`84bf4d61-4435-4f83-913c-2192985b056a`, archivo `CRM.dc.html`), reskineado en 2026-07-30 a una
+variante oscura ("Modernist Dark": fondo casi negro, esquinas redondeadas, acentos pastel
+mint/coral/amarillo/lavanda) inspirada en una referencia visual del founder. Tokens y clases
+portadas a CSS plano en `src/app/globals.css` (sin shadcn/ui — este proyecto usa clases custom
+`.btn`, `.card`, `.tag`, `.table`, `.dialog`, `.field`, `.input`, `.seg` en vez de componentes de
+shadcn). Logo/favicon en `src/app/{favicon.ico,icon.svg,apple-icon.png}`.

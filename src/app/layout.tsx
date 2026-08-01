@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import "./globals.css";
 
@@ -11,6 +11,10 @@ const archivo = Archivo({
 export const metadata: Metadata = {
   title: "AgendaFácil",
   description: "Agenda de citas y clientes",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#121116",
 };
 
 export default function RootLayout({

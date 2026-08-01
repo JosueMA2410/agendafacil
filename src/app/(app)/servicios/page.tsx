@@ -14,7 +14,7 @@ interface ServiceFormState {
 const EMPTY_FORM: ServiceFormState = { id: null, nombre: "", duracionMinutos: "30", precio: "" };
 
 export default function ServiciosPage() {
-  const { services, loading, createService, editService } = useCrm();
+  const { services, loading, createService, editService, removeService } = useCrm();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState<ServiceFormState>(EMPTY_FORM);
 
@@ -44,6 +44,12 @@ export default function ServiciosPage() {
   };
 
   const toggleActive = (s: Service) => editService(s.id, { activo: !s.activo });
+
+  const remove = (s: Service) => {
+    if (window.confirm(`¿Eliminar el servicio "${s.nombre}"? Esta acción no se puede deshacer.`)) {
+      removeService(s.id);
+    }
+  };
 
   if (loading) return <div style={{ opacity: 0.55, fontSize: 13 }}>Cargando…</div>;
 
@@ -83,6 +89,14 @@ export default function ServiciosPage() {
                 <button className="btn btn-secondary" style={{ fontSize: 12, padding: "4px 10px" }} onClick={() => openEdit(s)}>Editar</button>
                 <button className="btn btn-secondary" style={{ fontSize: 12, padding: "4px 10px" }} onClick={() => toggleActive(s)}>
                   {s.activo ? "Desactivar" : "Activar"}
+                </button>
+                <button
+                  className="btn btn-secondary"
+                  style={{ fontSize: 12, padding: "4px 10px", color: "var(--color-accent-2)" }}
+                  onClick={() => remove(s)}
+                  title="Eliminar servicio"
+                >
+                  Eliminar
                 </button>
               </td>
             </tr>

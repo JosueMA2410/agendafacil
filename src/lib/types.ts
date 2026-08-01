@@ -33,8 +33,8 @@ export interface EventItem {
 
 export const STAGE_META: Record<Stage, { label: string; tagClass: string }> = {
   nuevo: { label: "Nuevo", tagClass: "tag-neutral" },
-  contactado: { label: "Contactado", tagClass: "tag-accent-2" },
-  propuesta: { label: "Propuesta", tagClass: "tag-outline" },
+  contactado: { label: "Contactado", tagClass: "tag-lavender" },
+  propuesta: { label: "Propuesta", tagClass: "tag-yellow" },
   cliente: { label: "Cliente", tagClass: "tag-accent" },
 };
 

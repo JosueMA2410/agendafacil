@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import {
   deleteAppointment,
   deleteClient,
+  deleteService,
   fetchAppointments,
   fetchBusinessId,
   fetchClients,
@@ -54,6 +55,7 @@ interface CrmActions {
   deleteDialogEvent: () => Promise<void>;
   createService: (input: { nombre: string; duracionMinutos: number; precio: number | null }) => Promise<void>;
   editService: (id: string, patch: Partial<Service>) => Promise<void>;
+  removeService: (id: string) => Promise<void>;
 }
 
 type CrmContextValue = CrmState & CrmActions;
@@ -187,6 +189,11 @@ export function CrmProvider({ children }: { children: ReactNode }) {
     await updateService(id, patch);
   };
 
+  const removeService: CrmActions["removeService"] = async (id) => {
+    await deleteService(id);
+    setServices((prev) => prev.filter((s) => s.id !== id));
+  };
+
   const value: CrmContextValue = {
     loading,
     error,
@@ -210,6 +217,7 @@ export function CrmProvider({ children }: { children: ReactNode }) {
     deleteDialogEvent,
     createService,
     editService,
+    removeService,
   };
 
   return <CrmContext.Provider value={value}>{children}</CrmContext.Provider>;

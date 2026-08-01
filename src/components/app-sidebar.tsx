@@ -93,12 +93,22 @@ export function AppSidebar({
         gap: "var(--space-8)",
       }}
     >
-      <div>
-        <div style={{ fontFamily: "var(--font-heading)", fontWeight: 800, fontSize: 22, letterSpacing: "-0.02em" }}>
-          AgendaFácil
+      <div className="flex items-center" style={{ gap: 10 }}>
+        <div
+          className="flex items-center justify-center flex-none"
+          style={{ width: 34, height: 34, borderRadius: 10, background: "var(--color-accent)" }}
+        >
+          <svg width="16" height="16" viewBox="0 0 64 64" fill="none">
+            <path d="M18 33 L27 42 L47 20" stroke="var(--color-ink)" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </div>
-        <div style={{ fontSize: 11, color: "var(--color-text)", opacity: 0.55, marginTop: 2 }}>
-          CRM &amp; Agenda
+        <div>
+          <div style={{ fontFamily: "var(--font-heading)", fontWeight: 800, fontSize: 19, letterSpacing: "-0.02em" }}>
+            AgendaFácil
+          </div>
+          <div style={{ fontSize: 11, color: "var(--color-text)", opacity: 0.55, marginTop: -2 }}>
+            CRM &amp; Agenda
+          </div>
         </div>
       </div>
       <nav className="flex flex-col" style={{ gap: "var(--space-1)" }}>
@@ -114,11 +124,12 @@ export function AppSidebar({
                 border: "none",
                 cursor: "pointer",
                 font: "600 13.5px var(--font-heading)",
-                padding: "9px 10px",
+                padding: "9px 11px",
+                borderRadius: "var(--radius-sm)",
                 textAlign: "left",
                 justifyContent: "flex-start",
                 background: active ? "var(--color-accent)" : "transparent",
-                color: active ? "var(--color-bg)" : "var(--color-text)",
+                color: active ? "var(--color-ink)" : "var(--color-text)",
                 textDecoration: "none",
               }}
             >
@@ -138,8 +149,9 @@ export function AppSidebar({
             style={{
               width: 32,
               height: 32,
+              borderRadius: 9,
               background: "var(--color-accent)",
-              color: "var(--color-bg)",
+              color: "var(--color-ink)",
               fontFamily: "var(--font-heading)",
               fontWeight: 800,
               fontSize: 13,

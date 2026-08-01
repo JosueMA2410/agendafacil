@@ -12,7 +12,7 @@ Ver la spec completa en `docs/specs/2026-07-23-agendafacil.md` y el plan de impl
 - Next.js 16 (App Router) + TypeScript + Tailwind CSS v4
 - Supabase (Postgres + Auth + RLS + Edge Functions)
 - Resend (email transaccional)
-- Diseño visual propio ("Modernist": Archivo, acento `#ec3013`, esquinas rectas) — ver `src/app/globals.css`
+- Diseño visual propio ("Modernist Dark": Archivo, fondo oscuro, acentos pastel mint/coral/amarillo/lavanda, esquinas redondeadas) — ver `src/app/globals.css`
 
 ## Cómo correr el proyecto
 

@@ -31,6 +31,7 @@ export default function PipelinePage() {
                 minWidth: 240,
                 background: "var(--color-surface)",
                 padding: 12,
+                borderRadius: "var(--radius-lg)",
                 outline: dragOverStage === stage ? "2px dashed var(--color-accent)" : "2px solid transparent",
                 outlineOffset: -2,
               }}

@@ -30,7 +30,7 @@ export default function LoginPage() {
         </div>
 
         {state.error && (
-          <div style={{ fontSize: 13, color: "var(--color-accent-700)" }}>{state.error}</div>
+          <div style={{ fontSize: 13, color: "var(--color-accent-2)" }}>{state.error}</div>
         )}
 
         <button className="btn btn-primary" type="submit" disabled={pending} style={{ justifyContent: "center" }}>
